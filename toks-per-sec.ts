@@ -43,5 +43,9 @@ export default function (pi: ExtensionAPI) {
     if (seconds > 0 && out > 0) ctx.ui.setStatus("_toks", ctx.ui.theme.fg("accent", `${fmt(out / seconds)} tok/s`));
   });
 
-  pi.on("session_start", async (_e, ctx) => ctx.ui.setStatus("_toks", undefined));
+  // Earliest event with ctx: register the slot first so mine is the first
+  // registration in the load-order bar (and first in the sorted footer).
+  pi.on("session_start", async (_e, ctx) => {
+    ctx.ui.setStatus("_toks", ctx.ui.theme.fg("accent", "– tok/s"));
+  });
 }
